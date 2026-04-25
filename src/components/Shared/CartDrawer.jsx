@@ -2,9 +2,16 @@ import React from 'react';
 import { useCart } from '../../context/CartContext';
 import { X, Minus, Plus, Trash2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 
 const CartDrawer = () => {
   const { isCartOpen, setIsCartOpen, cartItems, removeFromCart, updateQuantity, totalPrice } = useCart();
+  const navigate = useNavigate();
+
+  const handleCheckoutClick = () => {
+    setIsCartOpen(false);
+    navigate('/checkout');
+  };
 
   return (
     <AnimatePresence>
@@ -75,7 +82,10 @@ const CartDrawer = () => {
                   <span className="text-white/60 font-inter text-sm uppercase tracking-widest">Subtotal</span>
                   <span className="text-white font-inter text-lg font-medium">{totalPrice.toLocaleString()} DZD</span>
                 </div>
-                <button className="w-full bg-white text-black font-bold uppercase tracking-widest py-4 hover:bg-gray-200 transition-colors">
+                <button 
+                  onClick={handleCheckoutClick}
+                  className="w-full bg-white text-black font-bold uppercase tracking-widest py-4 hover:bg-gray-200 transition-colors"
+                >
                   Checkout
                 </button>
               </div>

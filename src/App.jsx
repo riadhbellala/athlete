@@ -8,6 +8,8 @@ import CartDrawer from './components/Shared/CartDrawer';
 import { CartProvider } from './context/CartContext';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
+import Checkout from './pages/Checkout';
+import About from './pages/About';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -27,9 +29,11 @@ function App() {
               <Navbar />
               <CartDrawer />
               <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/shop" element={<Shop />} />
-            </Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/shop" element={<Shop />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/about" element={<About />} />
+              </Routes>
               <Footer />
             </div>
           </CartProvider>

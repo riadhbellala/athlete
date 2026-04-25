@@ -13,7 +13,7 @@ const YoutubeIcon = () => (
 
 const Footer = () => {
   return (
-    <footer className="relative w-full h-[650px] md:h-[550px] flex flex-col justify-end overflow-hidden border-t border-white/5 mt-auto">
+    <footer className="relative w-full min-h-[700px] md:min-h-0 md:h-[550px] flex flex-col justify-end overflow-hidden border-t border-white/5 mt-auto pt-24 md:pt-0">
       {/* Background Image */}
       <img 
         src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=1920" 
@@ -27,7 +27,7 @@ const Footer = () => {
 
       {/* Content */}
       <div className="relative z-10 w-full px-6 md:px-12 lg:px-24 pb-8 md:pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-8 mb-12 md:mb-16">
           
           {/* Logo & Slogan */}
           <div className="md:col-span-2">
@@ -43,10 +43,14 @@ const Footer = () => {
           <div>
             <h4 className="text-white font-inter text-sm font-bold uppercase tracking-widest mb-6">Explore</h4>
             <ul className="flex flex-col gap-4">
-              {['Shop', 'Campaigns', 'Journal', 'About Us'].map((item) => (
-                <li key={item}>
-                  <Link to={item === 'Shop' ? '/shop' : '#'} className="text-white/60 hover:text-white text-sm font-inter transition-colors">
-                    {item}
+              {[
+                { name: 'Home', path: '/' },
+                { name: 'Shop', path: '/shop' },
+                { name: 'About Us', path: '/about' }
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link to={item.path} className="text-white/60 hover:text-white text-sm font-inter transition-colors">
+                    {item.name}
                   </Link>
                 </li>
               ))}

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/Shop/ProductCard';
 
 const DUMMY_PRODUCTS = [
@@ -19,10 +20,21 @@ const DUMMY_PRODUCTS = [
 const CATEGORIES = ['All', 'Judo', 'Boxing', 'Swimming', 'Apparel', 'Footwear', 'Equipment', 'Accessories'];
 
 const Shop = () => {
+  const [searchParams] = useSearchParams();
+  const searchParam = searchParams.get('search') || '';
+
   const [activeFilter, setActiveFilter] = useState('All');
   const [sortOption, setSortOption] = useState('featured');
 
-  let filteredProducts = DUMMY_PRODUCTS.filter(p => activeFilter === 'All' || p.category === activeFilter);
+  useEffect(() => {
+    if (searchParam) setActiveFilter('All');
+  }, [searchParam]);
+
+  let filteredProducts = DUMMY_PRODUCTS.filter(p => {
+    const matchesCategory = activeFilter === 'All' || p.category === activeFilter;
+    const matchesSearch = p.name.toLowerCase().includes(searchParam.toLowerCase()) || p.category.toLowerCase().includes(searchParam.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
   // Parse prices for sorting
   filteredProducts.sort((a, b) => {
@@ -39,9 +51,11 @@ const Shop = () => {
       
       {/* Header */}
       <div className="mb-12">
-        <h1 className="text-5xl md:text-7xl font-anton uppercase tracking-wider text-white mb-4">The Shop</h1>
+        <h1 className="text-5xl md:text-7xl font-anton uppercase tracking-wider text-white mb-4">
+          {searchParam ? `Search: ${searchParam}` : 'The Shop'}
+        </h1>
         <p className="text-white/50 font-inter max-w-2xl">
-          Premium athletic gear engineered for maximum performance. Browse our complete collection.
+          {searchParam ? `Showing results for "${searchParam}"` : 'Premium athletic gear engineered for maximum performance. Browse our complete collection.'}
         </p>
       </div>
 
