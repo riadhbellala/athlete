@@ -1,21 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/Shop/ProductCard';
-
-const DUMMY_PRODUCTS = [
-  { id: 1, name: 'Elite Gi Uniform', price: '15,000', category: 'Judo', img: 'https://images.unsplash.com/photo-1678804481549-91d137d0e70b?w=900' },
-  { id: 2, name: 'Pro Grappling Belt', price: '3,500', category: 'Judo', img: 'https://images.unsplash.com/photo-1526506114642-54b2d1c1491c?w=900' },
-  { id: 3, name: 'Pro Leather Gloves', price: '12,500', category: 'Boxing', img: 'https://images.unsplash.com/photo-1583473848882-f9a5bc7fd2ee?w=900' },
-  { id: 4, name: 'Speed Wraps', price: '1,500', category: 'Boxing', img: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=900' },
-  { id: 5, name: 'Hydrodynamic Goggles', price: '4,500', category: 'Swimming', img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=900' },
-  { id: 6, name: 'Performance Cap', price: '2,000', category: 'Swimming', img: 'https://images.unsplash.com/photo-1600965962102-9d260a71890d?w=900' },
-  { id: 7, name: 'Pro Training Shoes', price: '18,500', category: 'Footwear', img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900' },
-  { id: 8, name: 'Compression Top', price: '4,200', category: 'Apparel', img: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900' },
-  { id: 9, name: 'Heavy Duty Gym Bag', price: '9,500', category: 'Accessories', img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900' },
-  { id: 10, name: 'Agility Hurdles', price: '6,000', category: 'Equipment', img: 'https://images.unsplash.com/photo-1542278668-c391a665fe2e?w=900' },
-  { id: 11, name: 'Performance Shorts', price: '3,800', category: 'Apparel', img: 'https://plus.unsplash.com/premium_photo-1747854479608-e74dcb6356fa?w=900' },
-  { id: 12, name: 'Recovery Foam Roller', price: '2,500', category: 'Recovery', img: 'https://images.unsplash.com/photo-1600881333168-2ef49b341f30?w=900' },
-];
+import DUMMY_PRODUCTS from '../data/products.json';
 
 const CATEGORIES = ['All', 'Judo', 'Boxing', 'Swimming', 'Apparel', 'Footwear', 'Equipment', 'Accessories'];
 

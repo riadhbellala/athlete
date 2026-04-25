@@ -8,8 +8,10 @@ const About = () => {
         
         <div className="relative w-full aspect-video mb-12 overflow-hidden rounded-sm">
           <img 
-            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1920" 
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=60&w=1920" 
             alt="Athléte Manifesto" 
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover opacity-80"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/20 to-transparent"></div>

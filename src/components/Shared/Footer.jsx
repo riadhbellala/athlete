@@ -16,8 +16,10 @@ const Footer = () => {
     <footer className="relative w-full min-h-[700px] md:min-h-0 md:h-[550px] flex flex-col justify-end overflow-hidden border-t border-white/5 mt-auto pt-24 md:pt-0">
       {/* Background Image */}
       <img 
-        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=1920" 
+        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=60&w=1920" 
         alt="Footer Background" 
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-30"
       />
       

@@ -17,6 +17,8 @@ const ProductCard = ({ id, name, price, category, img }) => {
         <img 
           src={img} 
           alt={name} 
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100"
         />
         
