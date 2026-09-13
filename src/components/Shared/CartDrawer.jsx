@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { useCart } from '../../context/CartContext';
 import { X, Minus, Plus, Trash2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';

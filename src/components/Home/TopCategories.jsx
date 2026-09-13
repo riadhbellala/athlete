@@ -1,10 +1,10 @@
-import React, { useRef, useState } from 'react';
+import  { useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import ProductCard from '../Shop/ProductCard';
 
-import judoImg from '../../assets/images/athletes/judo.png';
-import boxImg from '../../assets/images/athletes/box.png';
-import swimmingImg from '../../assets/images/athletes/swimming.png';
+import judoImg from '../../assets/images/athletes/judo.webp';
+import boxImg from '../../assets/images/athletes/box.webp';
+import swimmingImg from '../../assets/images/athletes/swimming.webp';
 
 const categories = [
   {

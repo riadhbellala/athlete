@@ -1,4 +1,4 @@
-import React from 'react';
+
 import ProductCard from '../Shop/ProductCard';
 
 const featured = [

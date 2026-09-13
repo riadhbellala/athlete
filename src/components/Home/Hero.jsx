@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import  { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import TopBrands from './TopBrands';
 
-import boxImg from '../../assets/images/athletes/box.png';
-import footballImg from '../../assets/images/athletes/football.png';
-import judoImg from '../../assets/images/athletes/judo.png';
-import swimmingImg from '../../assets/images/athletes/swimming.png';
+import boxImg from '../../assets/images/athletes/box.webp';
+import footballImg from '../../assets/images/athletes/football.webp';
+import judoImg from '../../assets/images/athletes/judo.webp';
+import swimmingImg from '../../assets/images/athletes/swimming.webp';
 
 const sports = [
   { id: 'football', name: 'Football', img: footballImg },
